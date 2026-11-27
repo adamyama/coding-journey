@@ -5,7 +5,7 @@ Full course target (M0–M11): Tue 16 Feb 2027 (end of week 13)
 Week 6 milestone (M5 done): Tue 29 Dec 2026
 Plan in use: MAIN (3 months). Switch to BACKUP if 2+ weeks behind.
 Current module: M0
-Current lesson: 1
+Current lesson: 2 (CSS basics). Lesson 1 HTML basics done 20 Nov.
 Minutes studied so far: 0
 Last session: (none), on (which PC)
 
@@ -32,7 +32,7 @@ Last session: (none), on (which PC)
 ## Modules
 | | Module | Lessons | Project | Repo | Live link | Explain check |
 |---|---|---|---|---|---|---|
-| [ ] | M0 Basics + gym dashboard | 0 | [ ] | - | - | [ ] |
+| [ ] | M0 Basics + gym dashboard | 1 | [ ] | - | - | [ ] |
 | [ ] | M1 Portfolio page | 0 | [ ] | - | - | [ ] |
 | [ ] | M2 Collection manager | 0 | [ ] | - | - | [ ] |
 | [ ] | M3 Debug ledger + APIs + Git | 0 | [ ] | - | - | [ ] |

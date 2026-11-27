@@ -1,0 +1,235 @@
+<title>Coding Journey Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a transit-map roadmap. 12 modules are stations on 3 coloured lines (front-end, back-end, job-ready). */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #141a2e;
+  --muted: #5b6380;
+  --rule: #dfe3ee;
+  --line-front: #2f6bff;
+  --line-back: #e8792b;
+  --line-job: #1f9d6b;
+  --accent: #2f6bff;
+  --chip: #eaf0ff;
+  --done: #1f9d6b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1222; --surface: #161b30; --ink: #eef1fa; --muted: #9aa3c2; --rule: #2a3150;
+    --line-front: #6b95ff; --line-back: #f29a5c; --line-job: #3cc58f; --accent: #6b95ff; --chip: #1f2a4d; --done: #3cc58f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1222; --surface: #161b30; --ink: #eef1fa; --muted: #9aa3c2; --rule: #2a3150;
+  --line-front: #6b95ff; --line-back: #f29a5c; --line-job: #3cc58f; --accent: #6b95ff; --chip: #1f2a4d; --done: #3cc58f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Hero */
+header { display: grid; gap: 18px; }
+h1 { font-size: clamp(36px, 7vw, 64px); font-weight: 800; letter-spacing: -0.02em; }
+h1 span { color: var(--accent); }
+.lede { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fact { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; display: grid; gap: 2px; min-width: 0; }
+.fact b { font-family: var(--display); font-size: 18px; font-weight: 700; }
+.fact small { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* Now */
+.now { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; display: grid; gap: 20px; }
+.now-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.now h2 { font-size: 24px; }
+.pill { font-family: var(--mono); font-size: 12px; background: var(--chip); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+.bar { height: 10px; background: var(--rule); border-radius: 999px; overflow: hidden; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.bar i { background: transparent; }
+.bar i.part { background: linear-gradient(90deg, var(--line-front) 30%, transparent 30%); }
+.bar-label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 20px; list-style: none; padding: 0; margin: 0; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.tick { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--done); color: var(--surface); display: grid; place-items: center; font-size: 11px; font-weight: 700; margin-top: 3px; }
+.tick.todo { background: transparent; border: 2px solid var(--rule); }
+
+/* Route map */
+section > h2 { font-size: 28px; margin-bottom: 6px; }
+section > .sub { color: var(--muted); margin-bottom: 20px; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 22px; height: 6px; border-radius: 3px; display: inline-block; }
+.route { list-style: none; margin: 0; padding: 0; }
+.stop { display: grid; grid-template-columns: 56px 28px 1fr; gap: 0 12px; position: relative; }
+.stop .wk { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; padding-top: 14px; font-variant-numeric: tabular-nums; }
+.stop .track { position: relative; display: flex; justify-content: center; }
+.stop .track::before { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: var(--c); }
+.stop:first-child .track::before { top: 18px; }
+.stop:last-child .track::before { bottom: calc(100% - 18px); }
+.stop .dot { position: relative; margin-top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 4px solid var(--c); z-index: 1; }
+.stop.current .dot { background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent); }
+.stop .card { padding: 8px 0 22px; min-width: 0; }
+.stop h3 { font-size: 18px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.stop h3 code { font-family: var(--mono); font-size: 13px; color: var(--c); font-weight: 600; }
+.stop p { color: var(--muted); font-size: 14px; }
+.stop .proj { font-family: var(--mono); font-size: 12px; color: var(--ink); margin-top: 4px; overflow-wrap: anywhere; }
+.stop .here { font-family: var(--mono); font-size: 11px; background: var(--c); color: var(--surface); padding: 2px 8px; border-radius: 999px; letter-spacing: .04em; }
+.front { --c: var(--line-front); } .back { --c: var(--line-back); } .job { --c: var(--line-job); }
+.milestone { display: grid; grid-template-columns: 56px 28px 1fr; gap: 0 12px; }
+.milestone .track { display: flex; justify-content: center; position: relative; }
+.milestone .track::before { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--line-front), var(--line-back)); }
+.milestone .flag { margin: 4px 0 22px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); border: 1px dashed var(--muted); border-radius: 8px; padding: 8px 12px; }
+
+/* Method */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: grid; gap: 6px; align-content: start; counter-increment: s; }
+.steps li::before { content: "Step " counter(s); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.steps b { font-family: var(--display); font-size: 17px; }
+.steps p { color: var(--muted); font-size: 14px; }
+.rules { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; padding: 0; list-style: none; }
+.rules li { padding-left: 18px; position: relative; color: var(--ink); }
+.rules li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 2px; background: var(--accent); }
+
+/* Stack */
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.st { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.st.now { color: var(--accent); background: none; border: 0; padding: 0; display: inline; border-radius: 0; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--accent); font-family: var(--mono); text-decoration: none; }
+footer a:hover, footer a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .stop, .milestone { grid-template-columns: 34px 22px 1fr; gap: 0 8px; }
+  .stop .wk { font-size: 11px; }
+}
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Self-taught full-stack developer · Malaysia</p>
+    <h1>From zero to <span>full-stack</span> in 13 weeks.</h1>
+    <p class="lede">A structured, 100% free course I built for myself to go from no coding experience to a job-ready junior web developer. Each module ends with a real project on GitHub that I wrote and can explain line by line.</p>
+    <div class="facts">
+      <div class="fact"><small>Started</small><b>18 Nov 2026</b></div>
+      <div class="fact"><small>Front-end milestone</small><b>29 Dec 2026</b></div>
+      <div class="fact"><small>Finish target</small><b>16 Feb 2027</b></div>
+      <div class="fact"><small>Study pace</small><b>30–60 min / weekday</b></div>
+      <div class="fact"><small>Cost</small><b>RM0</b></div>
+    </div>
+  </header>
+
+  <div class="now">
+    <div class="now-top">
+      <div>
+        <p class="eyebrow">Where I am now</p>
+        <h2>Week 1 · Module 0, Lesson 1: HTML basics</h2>
+      </div>
+      <span class="pill">On track</span>
+    </div>
+    <div>
+      <div class="bar" aria-label="0 of 12 modules finished, module 0 in progress"><i class="part"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bar-label" style="margin-top:6px"><span>0 / 12 modules finished</span><span>M00 in progress</span></div>
+    </div>
+    <ul class="checks">
+      <li><span class="tick">✓</span>Dev tools installed: VS Code, Git, Node.js, Postman</li>
+      <li><span class="tick">✓</span>Git configured and GitHub Desktop signed in</li>
+      <li><span class="tick">✓</span>First repo <code>coding-journey</code> published</li>
+      <li><span class="tick">✓</span>Learning system set up: tracker, plan, glossary</li>
+      <li><span class="tick todo"></span>First project: gym member dashboard</li>
+      <li><span class="tick todo"></span>Hosting accounts: Vercel, Supabase, Railway</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>The route</h2>
+    <p class="sub">About one module per week. Every stop has its own project repo, deployed online where it makes sense.</p>
+    <div class="legend">
+      <span><i style="background:var(--line-front)"></i>Front-end: how websites look and work</span>
+      <span><i style="background:var(--line-back)"></i>Back-end: servers, databases, login</span>
+      <span><i style="background:var(--line-job)"></i>Product and job-ready</span>
+    </div>
+    <ol class="route">
+      <li class="stop front current"><div class="wk">W1</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M00</code> Basics <span class="here">You are here</span></h3><p>HTML, CSS, first JavaScript, Git setup</p><p class="proj">m00-gym-dashboard</p></div></li>
+      <li class="stop front"><div class="wk">W2</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M01</code> Portfolio page</h3><p>Page structure, CSS layout, Flexbox</p><p class="proj">m01-portfolio-page</p></div></li>
+      <li class="stop front"><div class="wk">W3</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M02</code> JavaScript data and the DOM</h3><p>Arrays, objects, loops, forms, problem-solving</p><p class="proj">m02-collection-manager</p></div></li>
+      <li class="stop front"><div class="wk">W4</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M03</code> Debugging, APIs and Git</h3><p>Fixing a broken budget app, fetch and async/await, ES6, Bootstrap</p><p class="proj">m03-ledger-debug</p></div></li>
+      <li class="stop front"><div class="wk">W5</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M04</code> React basics</h3><p>Vite, components, props, state, filtering lists</p><p class="proj">m04-react-collection</p></div></li>
+      <li class="stop front"><div class="wk">W6</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M05</code> React Router and login</h3><p>Context, protected routes, localStorage, deploy to Vercel</p><p class="proj">m05-react-protected-app</p></div></li>
+      <li class="milestone"><div></div><div class="track"></div><div class="flag">29 Dec · Milestone: front-end done, 6 projects live</div></li>
+      <li class="stop back"><div class="wk">W7</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M06</code> Live data in React</h3><p>useEffect, loading, error and empty states, timers</p><p class="proj">m06-react-live-search</p></div></li>
+      <li class="stop back"><div class="wk">W8</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M07</code> Backend and SQL</h3><p>Node, Express, REST, PostgreSQL on Supabase, deploy to Railway</p><p class="proj">m07-crud-api</p></div></li>
+      <li class="stop back"><div class="wk">W9</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M08</code> Login and security</h3><p>bcrypt, JWT, roles, OAuth, rate limiting, input validation</p><p class="proj">m08-social-api</p></div></li>
+      <li class="stop back"><div class="wk">W10</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M09</code> Full-stack and AI workflow</h3><p>File uploads, Vitest, GitHub Actions CI/CD, team Git</p><p class="proj">m09-community-app</p></div></li>
+      <li class="stop job"><div class="wk">W11</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M10</code> Capstone</h3><p>My own business idea, algorithms and Big O, AI coding agents</p><p class="proj">m10-capstone</p></div></li>
+      <li class="stop job"><div class="wk">W12</div><div class="track"><span class="dot"></span></div><div class="card"><h3><code>M11</code> Polish and job-ready</h3><p>Clean code, AI chatbot feature, README, resume, LinkedIn, interviews</p><p class="proj">m10-capstone (polished)</p></div></li>
+      <li class="stop job"><div class="wk">W13</div><div class="track"><span class="dot"></span></div><div class="card"><h3>Buffer week</h3><p>Catch up, finish the capstone, final mock interview</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How I learn</h2>
+    <p class="sub">An AI mentor (Claude Code) guides the course, but it coaches. It doesn't write my code. Every lesson follows the same loop.</p>
+    <ol class="steps">
+      <li><b>Learn</b><p>A short explanation with a small example, then check questions I must pass.</p></li>
+      <li><b>Watch and read</b><p>3–4 YouTube videos on the exact topic, plus MDN or javascript.info.</p></li>
+      <li><b>Practise</b><p>One exercise per lesson, written by me. Hints only when I'm stuck.</p></li>
+      <li><b>Build and explain</b><p>A module project pushed to GitHub, then 5 questions about my own code.</p></li>
+    </ol>
+    <ul class="rules">
+      <li>Strict rule: no next module until the project is live and I can explain it</li>
+      <li>Weekly bug hunts and spaced revision of old topics</li>
+      <li>Mock interviews after M3, M5, M7, M10 and M11</li>
+      <li>Everything synced through GitHub across my devices</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skills on the way</h2>
+    <p class="sub">The stack most junior web developer job ads ask for.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Area</th><th>Tools</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>Web basics</td><td>HTML, CSS, JavaScript</td><td class="st now">Learning now</td></tr>
+          <tr><td>Version control</td><td>Git, GitHub, GitHub Desktop</td><td class="st now">Learning now</td></tr>
+          <tr><td>Front-end framework</td><td>React, Vite, React Router, Bootstrap</td><td class="st">M04 – M06</td></tr>
+          <tr><td>Back-end</td><td>Node.js, Express, REST APIs, Postman</td><td class="st">M07 – M08</td></tr>
+          <tr><td>Database</td><td>SQL, PostgreSQL, Supabase</td><td class="st">M07 – M08</td></tr>
+          <tr><td>Security</td><td>JWT, bcrypt, OAuth, Helmet, validation</td><td class="st">M08</td></tr>
+          <tr><td>Testing and DevOps</td><td>Vitest, GitHub Actions, Vercel, Railway</td><td class="st">M05 – M09</td></tr>
+          <tr><td>AI</td><td>AI-assisted workflow, coding agents, AI APIs</td><td class="st">M09 – M11</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>Progress is tracked publicly, one commit at a time.</span>
+    <a href="https://github.com/adamyama/coding-journey" target="_blank" rel="noopener">github.com/adamyama/coding-journey</a>
+  </footer>
+
+</div>

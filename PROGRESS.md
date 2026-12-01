@@ -9,6 +9,13 @@ Current lesson: 2 (CSS basics). Lesson 1 HTML basics done 20 Nov.
 Minutes studied so far: 0
 Last session: (none), on (which PC)
 
+## My goals (details: [notes/plan/goals.md](notes/plan/goals.md))
+1. Learn coding: understand the languages, not only vibecode
+2. Land a job as an AI engineer someday
+3. Build, maintain and add AI to tools and websites for my workplace
+- After M11: Phase 3, AI engineer track (about 6–8 weeks, not started)
+- Starting point: a workplace sourcing tool I vibecoded (Python, APIs, Claude API). It's a capstone idea for M10.
+
 ## Setup
 - [x] VS Code (+ Prettier, Live Server)
 - [x] Git installed
